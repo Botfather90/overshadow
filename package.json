@@ -1,0 +1,57 @@
+{
+  "name": "overshadow-js",
+  "version": "0.1.0",
+  "description": "Sun position, shadow length, and building overshadowing geometry, extracted from Parci and made caller-configurable.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "suncalc": "^1.9.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "tsup": "^8.0.0",
+    "vitest": "^2.0.0",
+    "@types/suncalc": "^1.9.2"
+  },
+  "keywords": [
+    "overshadowing",
+    "sun",
+    "shadow",
+    "solar",
+    "geometry",
+    "geojson",
+    "suncalc"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Botfather90/overshadow.git"
+  },
+  "author": "Brandon Da Costa (Digiton Dynamics)",
+  "bugs": {
+    "url": "https://github.com/Botfather90/overshadow/issues"
+  },
+  "homepage": "https://github.com/Botfather90/overshadow#readme"
+}
