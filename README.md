@@ -1,6 +1,11 @@
 # overshadow
 
-Sun and shadow separation checks that suncalc does not give you, plus zero-dep GeoJSON geometry helpers, extracted from a real production platform for reuse.
+Sun and shadow separation checks that `suncalc` does not provide directly, plus
+zero-dependency GeoJSON geometry helpers extracted from a production real-estate
+feasibility platform.
+
+`overshadow` is a geometry utility, not a planning-law or code-compliance
+engine. Use it with the thresholds and citations required by your jurisdiction.
 
 ## Install
 
@@ -12,7 +17,10 @@ Peer note: `suncalc` is bundled as a regular dependency, not a peer dependency. 
 
 ## Quick start
 
-`computeOvershadowing` checks whether a proposed building overshadows its neighbours, given only a height, a centroid, and a list of neighbour buildings. If you do not pass a shadow direction, it derives one from the sun's position at your site's latitude and longitude on the evaluation date:
+`computeOvershadowing` checks whether a proposed building overshadows its
+neighbours, given a height, a centroid, and a list of neighbour buildings. If
+you do not pass a shadow direction, it derives one from the sun's position at
+your site's latitude and longitude on the evaluation date:
 
 ```ts
 import { computeOvershadowing, summariseSun } from "overshadow-js";
@@ -111,7 +119,10 @@ export const PRESET_LABELS: Record<SunPreset, { pt: string; en: string }>;
 
 ### Geometry (zero-dep)
 
-Bonus section: plain polygon helpers with no runtime dependency, used internally by osm-snap and useful on their own. `Polygon` and `Position` are exported: a minimal, GeoJSON-compatible shape, so a standard GeoJSON Polygon can be passed straight in without installing `@types/geojson`.
+Plain polygon helpers with no runtime dependency, used internally by `osm-snap`
+and useful on their own. `Polygon` and `Position` are exported as minimal,
+GeoJSON-compatible shapes, so a standard GeoJSON Polygon can be passed straight
+in without installing `@types/geojson`.
 
 ```ts
 export function ringArea(ring: ReadonlyArray<readonly [number, number]>): number;
@@ -123,7 +134,8 @@ export function pointInPolygon(pt: readonly [number, number], poly: Polygon): bo
 
 ### OSM snap
 
-Bonus section: given a drawn polygon and a list of candidate OSM buildings, pick the building the user most likely meant to outline.
+Given a drawn polygon and a list of candidate OSM buildings, pick the building
+the user most likely meant to outline.
 
 ```ts
 export function selectSnapTarget(
@@ -165,7 +177,10 @@ export interface Citation {
 
 ## Example: encoding one regulation
 
-The library ships no built-in regulations. `thresholds` and `citation` are plain data you supply. Here is one example of a local regulation encoded this way, Portugal's RGEU Art. 59 separation rule, shown only as an illustration of the pattern:
+The library ships no built-in regulations. `thresholds` and `citation` are
+plain data you supply. Here is one example of a local regulation encoded this
+way, Portugal's RGEU Art. 59 separation rule, shown only as an illustration of
+the pattern:
 
 ```ts
 const rgeuArt59Example = {
@@ -188,7 +203,8 @@ const result = computeOvershadowing({
 });
 ```
 
-This is one example of a local regulation you can encode; the library ships no built-in regulations. Swap in whatever threshold and citation your jurisdiction actually requires.
+This is only an example of a local regulation you can encode. Swap in the
+threshold and citation your jurisdiction actually requires.
 
 ## License
 
@@ -196,4 +212,6 @@ MIT, see LICENSE.
 
 ---
 
-Extracted from Parci (parci.eu), a real-estate feasibility platform that runs automated buildability and solar-exposure analysis on parcels in Portugal and Estonia. This is one small, generic piece of that engine, open-sourced.
+Extracted from Parci (parci.eu), a real-estate feasibility platform that runs
+buildability and solar-exposure analysis on supported parcels in Portugal and
+Estonia. This is one small, generic piece of that engine, open-sourced.
